@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c121c;
+  --color-bg-raised: #141c2b;
+  --color-surface: #1b2638;
+  --color-line: #31405a;
+  --color-fg: #f4efe6;
+  --color-muted: #a7b0c2;
+  --color-gold: #e0b15c;
+  --color-gold-deep: #8d6424;
+  --color-parchment: #f3ead8;
+  --color-ink: #1c1712;
+  --color-ink-soft: #5c5346;
+  --color-cinnabar: #a33b3b;
+  --color-cinnabar-soft: #f8e6e4;
+  --color-sage: #2f6d52;
+  --color-sage-soft: #e7f3ec;
+  --font-sans: "Vazirmatn", "DejaVu Sans", "FreeSerif", sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Lalezar", "Vazirmatn", "DejaVu Sans", sans-serif;
+  line-height: 1.35;
+}
+
+.app-bg {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse 90% 42% at 50% -8%, #243656 0%, transparent 62%),
+    radial-gradient(circle at 100% 100%, #18243a 0%, transparent 36%);
+}
+
+.starfield {
+  background-image: radial-gradient(#f4efe6 0.7px, transparent 0.8px);
+  background-size: 42px 42px;
+  opacity: 0.16;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+}
+
+.panel.is-current {
+  border-color: var(--color-gold);
+}
+
+.choice .katex {
+  font-size: 1.02rem;
+}
+
+.gold-rule {
+  width: 3rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  color: var(--color-fg);
+}
+
+.parchment {
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+}
+
+.gold-btn,
+.ghost-btn,
+.choice {
+  min-height: 3rem;
+  border-radius: 0.95rem;
+  font: inherit;
+  font-weight: 600;
+}
+
+.gold-btn {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  padding: 0.8rem 1rem;
+}
+
+.gold-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.gold-btn:disabled {
+  opacity: 0.5;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-fg);
+  padding: 0.75rem 1rem;
+}
+
+.field {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.95rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-raised);
+  color: var(--color-fg);
+  padding: 0.75rem 1rem;
+  font: inherit;
+}
+
+.field::placeholder {
+  color: var(--color-muted);
+}
+
+.choice {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 12%, var(--color-parchment));
+  background: color-mix(in srgb, #fff 46%, var(--color-parchment));
+  color: var(--color-ink);
+  padding: 0.75rem 0.8rem;
+  overflow-x: auto;
+}
+
+.choice.is-right {
+  border-color: var(--color-sage);
+  background: var(--color-sage-soft);
+}
+
+.choice.is-wrong {
+  border-color: var(--color-cinnabar);
+  background: var(--color-cinnabar-soft);
+}
+
+.choice:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.rule {
+  border-inline-start: 3px solid var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 12%, var(--color-parchment));
+  border-radius: 0.8rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.lamp {
+  width: 0.7rem;
+  height: 1.05rem;
+  border-radius: 999px 999px 0.28rem 0.28rem;
+  border: 1px solid var(--color-gold);
+}
+
+.lamp-on {
+  background: var(--color-gold);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--color-gold) 70%, transparent);
+}
+
+.lamp-off {
+  background: transparent;
+  opacity: 0.4;
+}
+
+.gate-live {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.rise {
+  animation: rise-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.door-l,
+.door-r {
+  background: var(--color-gold-deep);
+}
+
+.door-l {
+  transform-origin: left center;
+}
+
+.door-r {
+  transform-origin: right center;
+}
+
+.doors-open .door-l {
+  animation: swing-l 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.doors-open .door-r {
+  animation: swing-r 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.traveler {
+  transition: left 2.1s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 16px var(--color-gold);
+}
+
+.confetti-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -8%;
+  width: 0.35rem;
+  height: 0.7rem;
+  border-radius: 1px;
+  animation: fall 1.5s ease-in forwards;
+}
+
+.tex-display .katex-display {
+  margin: 0.35rem 0;
+}
+
+.tex-inline .katex,
+.tex-display .katex {
+  font-size: 1.06em;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes swing-l {
+  to {
+    transform: perspective(600px) rotateY(-62deg);
+  }
+}
+
+@keyframes swing-r {
+  to {
+    transform: perspective(600px) rotateY(62deg);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(68vh) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .gate-live,
+  .door-l,
+  .door-r,
+  .confetti {
+    animation: none !important;
+  }
+  .traveler {
+    transition: none !important;
+  }
+  .confetti {
+    opacity: 0;
+  }
+}

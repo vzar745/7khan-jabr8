@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "هفت‌خان جبر",
+      "hasCanvas": false,
+      "bodyTextLen": 530,
+      "bodyTextHash": "39e29dd45e43aaf553a2e959962c1cad45fc8d5cae02f0b362c175529fafa78f",
+      "bodyTextPrefix": "ریاضی هشتم · جبر و معادله هفت‌خان جبر شب بر عددستان نشسته و هفت ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "هفت‌خان جبر",
+      "hasCanvas": false,
+      "bodyTextLen": 530,
+      "bodyTextHash": "39e29dd45e43aaf553a2e959962c1cad45fc8d5cae02f0b362c175529fafa78f",
+      "bodyTextPrefix": "ریاضی هشتم · جبر و معادله هفت‌خان جبر شب بر عددستان نشسته و هفت ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
